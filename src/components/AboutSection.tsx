@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
 import { GraduationCap, MapPin, Code } from "lucide-react";
+import profilePhoto from "@/assets/profile-photo.jpeg";
 
 const AboutSection = () => {
   const ref = useRef(null);
@@ -21,6 +22,28 @@ const AboutSection = () => {
           <h2 className="text-3xl md:text-5xl font-display font-bold mb-12">
             Who I <span className="gradient-text">Am</span>
           </h2>
+        </motion.div>
+
+        {/* Profile photo + bio */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ delay: 0.15, duration: 0.6 }}
+          className="flex flex-col md:flex-row items-center gap-8 mb-14"
+        >
+          <div className="relative shrink-0">
+            <div className="w-40 h-40 md:w-48 md:h-48 rounded-2xl overflow-hidden border-2 border-primary/30 shadow-lg shadow-primary/10">
+              <img
+                src={profilePhoto}
+                alt="Ramarao Lagidi"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="absolute -bottom-2 -right-2 w-6 h-6 rounded-full bg-primary glow-blue" />
+          </div>
+          <p className="text-muted-foreground leading-relaxed text-center md:text-left">
+            I'm Ramarao Lagidi, a 3rd-year B.Tech student at Sri Sai Institute of Technology and Science with a strong passion for software development. I bring hands-on experience from my internship at Cognifyz Technologies, and I'm always eager to learn emerging technologies — from core programming to quantum computing.
+          </p>
         </motion.div>
 
         <div className="grid md:grid-cols-3 gap-6">

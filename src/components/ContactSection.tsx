@@ -1,6 +1,6 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { Mail, Send } from "lucide-react";
+import { Mail, Send, Phone, Linkedin } from "lucide-react";
 
 const ContactSection = () => {
   const ref = useRef(null);
@@ -30,21 +30,30 @@ const ContactSection = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 0.3, duration: 0.6 }}
-          className="flex flex-col sm:flex-row gap-4 justify-center"
+          className="flex flex-col sm:flex-row gap-4 justify-center flex-wrap"
         >
           <a
-            href="mailto:ramarao.lagidi@example.com"
+            href="mailto:ramaraolagidi138@gmail.com"
             className="inline-flex items-center gap-2 px-8 py-3 rounded-lg bg-primary text-primary-foreground font-medium hover:glow-blue transition-all duration-300"
           >
             <Mail size={18} />
             Email Me
           </a>
           <a
-            href="#home"
+            href="tel:+918179125279"
+            className="inline-flex items-center gap-2 px-8 py-3 rounded-lg border border-border text-foreground hover:border-primary hover:text-primary transition-all duration-300"
+          >
+            <Phone size={18} />
+            Call Me
+          </a>
+          <a
+            href="https://www.linkedin.com/in/ramarao-lagidi-94375439b"
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-8 py-3 rounded-lg border border-border text-foreground hover:border-accent hover:text-accent transition-all duration-300"
           >
-            <Send size={18} />
-            Back to Top
+            <Linkedin size={18} />
+            LinkedIn
           </a>
         </motion.div>
       </div>
